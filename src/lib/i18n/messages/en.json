@@ -1,0 +1,280 @@
+{
+  "app": {
+    "name": "Krishibondhu",
+    "tagline": "Direct from the farmer's hands"
+  },
+  "common": {
+    "next": "Next",
+    "skip": "Skip",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "ok": "OK",
+    "yes": "Yes",
+    "no": "No",
+    "currency": "৳",
+    "by": "by",
+    "from": "from",
+    "of": "of",
+    "items": "items",
+    "free": "Free"
+  },
+  "lang": {
+    "bn": "বাংলা",
+    "en": "English"
+  },
+  "onboarding": {
+    "slide1": {
+      "title": "Fresh from the farm",
+      "body": "Discover seasonal rice, vegetables, fish, and dairy — sourced directly from Bangladeshi farmers."
+    },
+    "slide2": {
+      "title": "Fair prices, no middlemen",
+      "body": "Buyers and farmers connect directly. No commissions, no markups — just an honest harvest."
+    },
+    "slide3": {
+      "title": "Cash on delivery",
+      "body": "Place an order in seconds, pay when it arrives at your door. Built for trust."
+    },
+    "getStarted": "Get started"
+  },
+  "role": {
+    "title": "How will you use Krishibondhu?",
+    "buyer": {
+      "title": "Buyer",
+      "body": "Browse fresh produce and order from farmers near you."
+    },
+    "seller": {
+      "title": "Seller / Farmer",
+      "body": "List your harvest and accept orders from local buyers."
+    },
+    "admin": {
+      "title": "Admin",
+      "body": "Sign in to oversee users and orders."
+    }
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "signupTitle": "Create your account",
+    "tabPhone": "Phone",
+    "tabEmail": "Email",
+    "phonePlaceholder": "01XXXXXXXXX",
+    "emailPlaceholder": "you@example.com",
+    "passwordPlaceholder": "Password (min 6)",
+    "namePlaceholder": "Full name",
+    "districtPlaceholder": "Select district",
+    "submitLogin": "Sign in",
+    "submitSignup": "Create account",
+    "haveAccount": "Already have an account?",
+    "noAccount": "New here?",
+    "loginCta": "Sign in",
+    "signupCta": "Sign up",
+    "logout": "Sign out",
+    "adminTitle": "Admin sign in",
+    "adminEmailPlaceholder": "Admin email",
+    "errors": {
+      "duplicate": "This phone or email is already registered",
+      "invalidCredentials": "Wrong phone/email or password",
+      "unauthorizedAdmin": "Unauthorized email",
+      "network": "Network error — please try again",
+      "generic": "Sign-in failed"
+    }
+  },
+  "buyer": {
+    "tabHome": "Home",
+    "tabOrders": "Orders",
+    "tabProfile": "Profile",
+    "homeTitle": "Today's market",
+    "searchPlaceholder": "Search rice, fish, vegetables…",
+    "categoryAll": "All",
+    "sort": {
+      "newest": "Newest",
+      "priceAsc": "Price ↑",
+      "priceDesc": "Price ↓"
+    },
+    "empty": {
+      "search": "Nothing matches your search",
+      "category": "No products in this category yet"
+    },
+    "product": {
+      "by": "by",
+      "available": "available",
+      "outOfStock": "Out of stock",
+      "weather": "Local weather",
+      "placeOrder": "Place order"
+    },
+    "order": {
+      "title": "Place order",
+      "quantity": "Quantity",
+      "address": "Delivery address",
+      "addressLine": "Street, area, landmark",
+      "phone": "Contact phone",
+      "summary": "Order summary",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "total": "Total",
+      "payment": "Cash on delivery",
+      "submit": "Confirm order",
+      "successTitle": "Order placed",
+      "successBody": "The seller will confirm shortly."
+    },
+    "history": {
+      "title": "Your orders",
+      "empty": "You haven't placed any orders yet",
+      "view": "View"
+    }
+  },
+  "seller": {
+    "tabDashboard": "Dashboard",
+    "tabProducts": "Products",
+    "tabOrders": "Orders",
+    "tabProfile": "Profile",
+    "dashboard": {
+      "title": "Your shop",
+      "earnings": "Earnings",
+      "earningsCaption": "From delivered orders",
+      "kpiActive": "Active products",
+      "kpiPending": "Pending orders",
+      "kpiDelivered": "Delivered",
+      "kpiRevenue": "Total revenue",
+      "recent": "Recent orders",
+      "viewAll": "View all"
+    },
+    "products": {
+      "title": "Your products",
+      "empty": "You haven't listed any products yet",
+      "addCta": "Add product",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this product?",
+      "status": {
+        "active": "Active",
+        "sold_out": "Sold out",
+        "draft": "Draft"
+      }
+    },
+    "form": {
+      "addTitle": "Add product",
+      "editTitle": "Edit product",
+      "nameBn": "Name (Bangla)",
+      "nameEn": "Name (English)",
+      "descBn": "Description (Bangla)",
+      "descEn": "Description (English)",
+      "category": "Category",
+      "price": "Price per unit (৳)",
+      "unit": "Unit",
+      "quantity": "Quantity available",
+      "images": "Photos",
+      "imagesHint": "Up to 5 photos. Each will be compressed to ≤ 150 KB.",
+      "addPhoto": "Add photo",
+      "save": "Save"
+    },
+    "orders": {
+      "title": "Incoming orders",
+      "empty": "No orders yet",
+      "tabs": {
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "actions": {
+        "confirm": "Confirm",
+        "ship": "Mark shipped",
+        "deliver": "Mark delivered",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "admin": {
+    "tabDashboard": "Dashboard",
+    "tabUsers": "Users",
+    "tabTransactions": "Transactions",
+    "dashboard": {
+      "title": "Admin dashboard",
+      "kpiUsers": "Users",
+      "kpiProducts": "Products",
+      "kpiOrders": "Orders",
+      "kpiRevenue": "Revenue (delivered)"
+    },
+    "users": {
+      "title": "Users",
+      "search": "Search by name, phone, or email",
+      "empty": "No users",
+      "searchEmpty": "No matching users",
+      "roleBuyer": "Buyer",
+      "roleSeller": "Seller",
+      "roleAdmin": "Admin"
+    },
+    "transactions": {
+      "title": "Transactions",
+      "empty": "No transactions",
+      "all": "All"
+    },
+    "userDetail": {
+      "title": "User",
+      "contact": "Contact",
+      "activity": "Activity",
+      "productsListed": "Products listed",
+      "ordersPlaced": "Orders placed",
+      "ordersFulfilled": "Orders fulfilled"
+    }
+  },
+  "order": {
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    }
+  },
+  "categories": {
+    "rice": "Rice",
+    "vegetables": "Vegetables",
+    "fruits": "Fruits",
+    "fish": "Fish",
+    "dairy": "Dairy",
+    "spices": "Spices",
+    "poultry": "Poultry"
+  },
+  "units": {
+    "kg": "kg",
+    "litre": "L",
+    "piece": "pc",
+    "dozen": "dz",
+    "bundle": "bundle"
+  },
+  "weather": {
+    "title": "Local weather",
+    "now": "Now",
+    "next3Days": "Next 3 days",
+    "humidity": "Humidity",
+    "wind": "Wind",
+    "feelsLike": "Feels like"
+  },
+  "profile": {
+    "title": "Profile",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "district": "District",
+    "memberSince": "Member since",
+    "language": "Language",
+    "logout": "Sign out",
+    "logoutConfirm": "Sign out of Krishibondhu?"
+  },
+  "empty": {
+    "generic": "Nothing here yet"
+  }
+}

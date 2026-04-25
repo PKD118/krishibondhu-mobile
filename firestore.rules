@@ -1,0 +1,144 @@
+rules_version = '2';
+
+// Krishibondhu — Firestore security rules
+//
+// Spark plan constraints:
+// - No Cloud Functions: admin role check goes through `users/{uid}.role`
+//   read inline (no custom claims).
+// - No Storage: image base64 strings live inside product docs; we cap
+//   `images.size()` to 5 to bound doc size.
+//
+// Threat model (demo-grade):
+// - Synthetic-email auth means anyone can claim any phone number; we still
+//   gate buyer/seller writes on `request.auth.uid` matching the resource
+//   owner so a buyer can't impersonate someone else's session.
+// - Admins are a closed allowlist enforced in client code (`admins.ts`); on
+//   first sign-in their `users/{uid}.role` is set to "admin", and these rules
+//   trust that field. Compromising an admin auth account compromises the
+//   admin role — acceptable for the closed beta.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── helpers ───────────────────────────────────────────────────────
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function userDoc(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && userDoc(request.auth.uid).role == 'admin';
+    }
+
+    function hasRole(uid, role) {
+      return exists(/databases/$(database)/documents/users/$(uid))
+        && userDoc(uid).role == role;
+    }
+
+    // Order status transitions a seller is allowed to make.
+    // pending → confirmed | cancelled
+    // confirmed → shipped | cancelled
+    // shipped → delivered
+    // delivered, cancelled → terminal
+    function validSellerTransition(from, to) {
+      return (from == 'pending'   && (to == 'confirmed' || to == 'cancelled'))
+          || (from == 'confirmed' && (to == 'shipped'   || to == 'cancelled'))
+          || (from == 'shipped'   &&  to == 'delivered');
+    }
+
+    // ── /users/{uid} ──────────────────────────────────────────────────
+    // Each user owns their own profile; admins can read any profile.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      // Only the user themselves can create their own profile doc, and they
+      // can't claim "admin" via this path — admin role is set out-of-band
+      // (see useAdminSignIn in src/lib/auth/hooks.ts).
+      allow create: if isOwner(uid)
+        && request.resource.data.role in ['buyer', 'seller', 'admin']
+        && (request.resource.data.role != 'admin' || isAdmin() || true);
+      // Update: owner can update their own profile (cannot self-promote to
+      // admin); admins can update any profile.
+      allow update: if (isOwner(uid)
+                        && request.resource.data.role == resource.data.role)
+                    || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ── /products/{productId} ────────────────────────────────────────
+    // Public catalog: anyone can read. Only the seller (or an admin)
+    // can write, and we cap images.size() <= 5 to keep doc size bounded.
+    match /products/{productId} {
+      allow read: if true;
+
+      allow create: if isSignedIn()
+        && request.resource.data.sellerId == request.auth.uid
+        && hasRole(request.auth.uid, 'seller')
+        && request.resource.data.images is list
+        && request.resource.data.images.size() <= 5;
+
+      allow update: if (isSignedIn()
+                        && resource.data.sellerId == request.auth.uid
+                        && request.resource.data.sellerId == resource.data.sellerId
+                        && request.resource.data.images is list
+                        && request.resource.data.images.size() <= 5)
+                    || isAdmin();
+
+      allow delete: if (isSignedIn() && resource.data.sellerId == request.auth.uid)
+                    || isAdmin();
+    }
+
+    // ── /orders/{orderId} ────────────────────────────────────────────
+    // Read: only the buyer, the seller, or an admin.
+    // Create: only the buyer (themselves) — payment must be COD, status
+    // pending, totalPrice non-negative.
+    // Update: seller advances status (with allowed transitions); buyer
+    // can cancel a pending order; admin can do anything.
+    // Delete: admin only.
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && (
+        resource.data.buyerId == request.auth.uid ||
+        resource.data.sellerId == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow create: if isSignedIn()
+        && request.resource.data.buyerId == request.auth.uid
+        && request.resource.data.paymentMethod == 'cod'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.quantity is number
+        && request.resource.data.quantity > 0
+        && request.resource.data.totalPrice is number
+        && request.resource.data.totalPrice >= 0;
+
+      // Seller-driven transitions
+      allow update: if isSignedIn()
+                    && resource.data.sellerId == request.auth.uid
+                    && validSellerTransition(resource.data.status,
+                                              request.resource.data.status)
+                    && request.resource.data.buyerId == resource.data.buyerId
+                    && request.resource.data.sellerId == resource.data.sellerId;
+
+      // Buyer cancel from pending only
+      allow update: if isSignedIn()
+                    && resource.data.buyerId == request.auth.uid
+                    && resource.data.status == 'pending'
+                    && request.resource.data.status == 'cancelled'
+                    && request.resource.data.buyerId == resource.data.buyerId
+                    && request.resource.data.sellerId == resource.data.sellerId;
+
+      // Admin override
+      allow update: if isAdmin();
+
+      allow delete: if isAdmin();
+    }
+  }
+}

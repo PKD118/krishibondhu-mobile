@@ -1,0 +1,280 @@
+{
+  "app": {
+    "name": "কৃষিবন্ধু",
+    "tagline": "সরাসরি কৃষকের কাছ থেকে"
+  },
+  "common": {
+    "next": "পরবর্তী",
+    "skip": "এড়িয়ে যান",
+    "back": "ফিরে যান",
+    "save": "সংরক্ষণ",
+    "cancel": "বাতিল",
+    "confirm": "নিশ্চিত করুন",
+    "delete": "মুছে ফেলুন",
+    "edit": "সম্পাদনা",
+    "search": "খুঁজুন",
+    "filter": "ফিল্টার",
+    "sort": "সাজান",
+    "loading": "লোড হচ্ছে…",
+    "error": "একটি সমস্যা হয়েছে",
+    "retry": "আবার চেষ্টা করুন",
+    "ok": "ঠিক আছে",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "currency": "৳",
+    "by": "এর কাছ থেকে",
+    "from": "থেকে",
+    "of": "এর",
+    "items": "পণ্য",
+    "free": "ফ্রি"
+  },
+  "lang": {
+    "bn": "বাংলা",
+    "en": "English"
+  },
+  "onboarding": {
+    "slide1": {
+      "title": "তাজা ফসল, সরাসরি ক্ষেত থেকে",
+      "body": "মৌসুমি ধান, সবজি, মাছ ও দুধ — খুঁজে নিন বাংলাদেশের কৃষকদের কাছ থেকে।"
+    },
+    "slide2": {
+      "title": "মধ্যস্বত্বভোগী ছাড়াই ন্যায্য দাম",
+      "body": "ক্রেতা আর কৃষক সরাসরি যুক্ত। কোনো কমিশন নেই, বাড়তি দাম নেই — শুধু সৎ ফসল।"
+    },
+    "slide3": {
+      "title": "ক্যাশ অন ডেলিভারি",
+      "body": "এক টোকায় অর্ডার দিন, পণ্য পৌঁছালে টাকা দিন। বিশ্বাসের জন্যই গড়া।"
+    },
+    "getStarted": "শুরু করুন"
+  },
+  "role": {
+    "title": "কৃষিবন্ধু আপনি কীভাবে ব্যবহার করবেন?",
+    "buyer": {
+      "title": "ক্রেতা",
+      "body": "তাজা পণ্য দেখুন এবং কাছের কৃষকের কাছ থেকে অর্ডার দিন।"
+    },
+    "seller": {
+      "title": "বিক্রেতা / কৃষক",
+      "body": "আপনার ফসল তালিকাভুক্ত করুন আর স্থানীয় ক্রেতাদের অর্ডার গ্রহণ করুন।"
+    },
+    "admin": {
+      "title": "অ্যাডমিন",
+      "body": "ব্যবহারকারী ও অর্ডার তদারকির জন্য সাইন ইন করুন।"
+    }
+  },
+  "auth": {
+    "loginTitle": "আবার স্বাগতম",
+    "signupTitle": "অ্যাকাউন্ট খুলুন",
+    "tabPhone": "ফোন",
+    "tabEmail": "ইমেইল",
+    "phonePlaceholder": "০১XXXXXXXXX",
+    "emailPlaceholder": "you@example.com",
+    "passwordPlaceholder": "পাসওয়ার্ড (অন্তত ৬)",
+    "namePlaceholder": "পূর্ণ নাম",
+    "districtPlaceholder": "জেলা বাছাই করুন",
+    "submitLogin": "সাইন ইন",
+    "submitSignup": "অ্যাকাউন্ট তৈরি করুন",
+    "haveAccount": "ইতিমধ্যে অ্যাকাউন্ট আছে?",
+    "noAccount": "প্রথমবার এসেছেন?",
+    "loginCta": "সাইন ইন",
+    "signupCta": "নিবন্ধন করুন",
+    "logout": "সাইন আউট",
+    "adminTitle": "অ্যাডমিন সাইন ইন",
+    "adminEmailPlaceholder": "অ্যাডমিন ইমেইল",
+    "errors": {
+      "duplicate": "এই নম্বর বা ইমেইল আগে থেকেই ব্যবহার করা হয়েছে",
+      "invalidCredentials": "ভুল নম্বর/ইমেইল বা পাসওয়ার্ড",
+      "unauthorizedAdmin": "অননুমোদিত ইমেইল",
+      "network": "নেটওয়ার্ক সমস্যা — আবার চেষ্টা করুন",
+      "generic": "সাইন ইন ব্যর্থ"
+    }
+  },
+  "buyer": {
+    "tabHome": "হোম",
+    "tabOrders": "অর্ডার",
+    "tabProfile": "প্রোফাইল",
+    "homeTitle": "আজকের বাজার",
+    "searchPlaceholder": "চাল, মাছ, সবজি খুঁজুন…",
+    "categoryAll": "সব",
+    "sort": {
+      "newest": "নতুন",
+      "priceAsc": "দাম ↑",
+      "priceDesc": "দাম ↓"
+    },
+    "empty": {
+      "search": "আপনার অনুসন্ধানের সাথে কিছু মিলছে না",
+      "category": "এই বিভাগে এখনও পণ্য নেই"
+    },
+    "product": {
+      "by": "বিক্রেতা",
+      "available": "মজুদ আছে",
+      "outOfStock": "মজুদ নেই",
+      "weather": "স্থানীয় আবহাওয়া",
+      "placeOrder": "অর্ডার করুন"
+    },
+    "order": {
+      "title": "অর্ডার দিন",
+      "quantity": "পরিমাণ",
+      "address": "ডেলিভারি ঠিকানা",
+      "addressLine": "রাস্তা, এলাকা, ল্যান্ডমার্ক",
+      "phone": "যোগাযোগ ফোন",
+      "summary": "অর্ডার সারাংশ",
+      "subtotal": "মোট",
+      "delivery": "ডেলিভারি",
+      "total": "সর্বমোট",
+      "payment": "ক্যাশ অন ডেলিভারি",
+      "submit": "অর্ডার নিশ্চিত করুন",
+      "successTitle": "অর্ডার গৃহীত",
+      "successBody": "বিক্রেতা শীঘ্রই নিশ্চিত করবেন।"
+    },
+    "history": {
+      "title": "আপনার অর্ডার",
+      "empty": "এখনো কোনো অর্ডার দেননি",
+      "view": "দেখুন"
+    }
+  },
+  "seller": {
+    "tabDashboard": "ড্যাশবোর্ড",
+    "tabProducts": "পণ্য",
+    "tabOrders": "অর্ডার",
+    "tabProfile": "প্রোফাইল",
+    "dashboard": {
+      "title": "আপনার দোকান",
+      "earnings": "আয়",
+      "earningsCaption": "ডেলিভারিকৃত অর্ডার থেকে",
+      "kpiActive": "সক্রিয় পণ্য",
+      "kpiPending": "পেন্ডিং অর্ডার",
+      "kpiDelivered": "ডেলিভারি হয়েছে",
+      "kpiRevenue": "মোট আয়",
+      "recent": "সাম্প্রতিক অর্ডার",
+      "viewAll": "সব দেখুন"
+    },
+    "products": {
+      "title": "আপনার পণ্য",
+      "empty": "এখনো কোনো পণ্য তালিকাভুক্ত করেননি",
+      "addCta": "পণ্য যোগ করুন",
+      "edit": "সম্পাদনা",
+      "delete": "মুছুন",
+      "deleteConfirm": "এই পণ্যটি মুছে ফেলবেন?",
+      "status": {
+        "active": "সক্রিয়",
+        "sold_out": "মজুদ শেষ",
+        "draft": "খসড়া"
+      }
+    },
+    "form": {
+      "addTitle": "পণ্য যোগ করুন",
+      "editTitle": "পণ্য সম্পাদনা",
+      "nameBn": "নাম (বাংলা)",
+      "nameEn": "নাম (ইংরেজি)",
+      "descBn": "বিবরণ (বাংলা)",
+      "descEn": "বিবরণ (ইংরেজি)",
+      "category": "বিভাগ",
+      "price": "একক প্রতি দাম (৳)",
+      "unit": "একক",
+      "quantity": "মজুদ পরিমাণ",
+      "images": "ছবি",
+      "imagesHint": "সর্বোচ্চ ৫টি ছবি। প্রতিটি ১৫০ কেবিতে কমিয়ে সংরক্ষিত হবে।",
+      "addPhoto": "ছবি যোগ করুন",
+      "save": "সংরক্ষণ"
+    },
+    "orders": {
+      "title": "আগত অর্ডার",
+      "empty": "এখনো কোনো অর্ডার নেই",
+      "tabs": {
+        "pending": "পেন্ডিং",
+        "confirmed": "নিশ্চিত",
+        "shipped": "পথে",
+        "delivered": "পৌঁছে গেছে",
+        "cancelled": "বাতিল"
+      },
+      "actions": {
+        "confirm": "নিশ্চিত করুন",
+        "ship": "পাঠানো হয়েছে",
+        "deliver": "ডেলিভার্ড চিহ্নিত",
+        "cancel": "বাতিল"
+      }
+    }
+  },
+  "admin": {
+    "tabDashboard": "ড্যাশবোর্ড",
+    "tabUsers": "ব্যবহারকারী",
+    "tabTransactions": "লেনদেন",
+    "dashboard": {
+      "title": "অ্যাডমিন ড্যাশবোর্ড",
+      "kpiUsers": "ব্যবহারকারী",
+      "kpiProducts": "পণ্য",
+      "kpiOrders": "অর্ডার",
+      "kpiRevenue": "আয় (ডেলিভারি)"
+    },
+    "users": {
+      "title": "ব্যবহারকারী",
+      "search": "নাম, ফোন বা ইমেইল দিয়ে খুঁজুন",
+      "empty": "কোনো ব্যবহারকারী নেই",
+      "searchEmpty": "মিলে যাওয়া ব্যবহারকারী নেই",
+      "roleBuyer": "ক্রেতা",
+      "roleSeller": "বিক্রেতা",
+      "roleAdmin": "অ্যাডমিন"
+    },
+    "transactions": {
+      "title": "লেনদেন",
+      "empty": "কোনো লেনদেন নেই",
+      "all": "সব"
+    },
+    "userDetail": {
+      "title": "ব্যবহারকারী",
+      "contact": "যোগাযোগ",
+      "activity": "কার্যক্রম",
+      "productsListed": "তালিকাভুক্ত পণ্য",
+      "ordersPlaced": "প্রদত্ত অর্ডার",
+      "ordersFulfilled": "সরবরাহকৃত অর্ডার"
+    }
+  },
+  "order": {
+    "status": {
+      "pending": "পেন্ডিং",
+      "confirmed": "নিশ্চিত",
+      "shipped": "পথে",
+      "delivered": "পৌঁছে গেছে",
+      "cancelled": "বাতিল"
+    }
+  },
+  "categories": {
+    "rice": "ধান",
+    "vegetables": "সবজি",
+    "fruits": "ফল",
+    "fish": "মাছ",
+    "dairy": "দুগ্ধ",
+    "spices": "মসলা",
+    "poultry": "হাঁস-মুরগি"
+  },
+  "units": {
+    "kg": "কেজি",
+    "litre": "লিটার",
+    "piece": "টি",
+    "dozen": "ডজন",
+    "bundle": "আঁটি"
+  },
+  "weather": {
+    "title": "স্থানীয় আবহাওয়া",
+    "now": "এখন",
+    "next3Days": "পরবর্তী ৩ দিন",
+    "humidity": "আর্দ্রতা",
+    "wind": "বাতাস",
+    "feelsLike": "অনুভূত"
+  },
+  "profile": {
+    "title": "প্রোফাইল",
+    "name": "নাম",
+    "phone": "ফোন",
+    "email": "ইমেইল",
+    "district": "জেলা",
+    "memberSince": "সদস্য হয়েছেন",
+    "language": "ভাষা",
+    "logout": "সাইন আউট",
+    "logoutConfirm": "কৃষিবন্ধু থেকে সাইন আউট করবেন?"
+  },
+  "empty": {
+    "generic": "এখানে কিছু নেই"
+  }
+}

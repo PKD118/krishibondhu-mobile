@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1071815601032",
+    "project_id": "krishibandhu-fdc33",
+    "storage_bucket": "krishibandhu-fdc33.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071815601032:android:d3d4519609745bacfda83d",
+        "android_client_info": {
+          "package_name": "com.krishibondhu.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAHTr1FL_Rn8PKKMQR14hmznELVBHxqoPo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
