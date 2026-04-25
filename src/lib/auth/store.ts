@@ -27,6 +27,15 @@ interface AuthState {
   signOut: () => Promise<void>;
 }
 
+/** Convert a Firestore Timestamp / number / undefined to epoch millis. */
+function tsToMillis(v: unknown): number {
+  if (typeof v === "number") return v;
+  if (v && typeof (v as { toMillis?: () => number }).toMillis === "function") {
+    return (v as { toMillis: () => number }).toMillis();
+  }
+  return Date.now();
+}
+
 export const useAuthStore = create<AuthState>((set, get) => ({
   status: "idle",
   fbUser: null,
@@ -57,8 +66,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       try {
         const snap = await getDoc(doc(db, "users", fbUser.uid));
         if (snap.exists()) {
-          const data = snap.data() as AppUser;
-          set({ appUser: { ...data, uid: fbUser.uid }, status: "authenticated" });
+          const data = snap.data() as AppUser & { createdAt?: unknown };
+          const createdAt = tsToMillis(data.createdAt);
+          set({
+            appUser: { ...data, uid: fbUser.uid, createdAt },
+            status: "authenticated",
+          });
         } else {
           // Firestore profile not yet written (mid-signup) — keep loading.
           set({ appUser: null, status: "loading" });

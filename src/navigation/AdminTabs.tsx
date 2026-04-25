@@ -5,13 +5,14 @@
  */
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { LayoutDashboard, ShoppingBag, Users as UsersIcon } from "lucide-react-native";
+import { LayoutDashboard, ShoppingBag, User as UserIcon, Users as UsersIcon } from "lucide-react-native";
 import { Platform } from "react-native";
 import { AdminDashboardScreen } from "@/screens/Admin/Dashboard";
 import { AdminUsersScreen } from "@/screens/Admin/Users";
 import { AdminUserDetailScreen } from "@/screens/Admin/UserDetail";
 import { AdminTransactionsScreen } from "@/screens/Admin/Transactions";
 import { OrderDetailScreen } from "@/screens/Buyer/OrderDetail";
+import { BuyerProfileScreen } from "@/screens/Buyer/Profile";
 import { Text } from "@/components/ui/Text";
 import { colors, fonts } from "@/design/tokens";
 import { t, useLocaleStore } from "@/lib/i18n";
@@ -20,6 +21,7 @@ export type AdminTabParamList = {
   DashboardTab: undefined;
   UsersTab: undefined;
   TransactionsTab: undefined;
+  ProfileTab: undefined;
 };
 
 export type AdminUsersStackParamList = {
@@ -121,6 +123,14 @@ export function AdminTabs() {
         options={{
           tabBarLabel: () => <TabLabel labelKey="admin.tabTransactions" />,
           tabBarIcon: ({ color, size }) => <ShoppingBag size={size} color={color} strokeWidth={2.2} />,
+        }}
+      />
+      <Tabs.Screen
+        name="ProfileTab"
+        component={BuyerProfileScreen}
+        options={{
+          tabBarLabel: () => <TabLabel labelKey="admin.tabProfile" />,
+          tabBarIcon: ({ color, size }) => <UserIcon size={size} color={color} strokeWidth={2.2} />,
         }}
       />
     </Tabs.Navigator>

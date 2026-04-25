@@ -200,6 +200,7 @@
     "tabDashboard": "Dashboard",
     "tabUsers": "Users",
     "tabTransactions": "Transactions",
+    "tabProfile": "Profile",
     "dashboard": {
       "title": "Admin dashboard",
       "kpiUsers": "Users",

@@ -5,7 +5,7 @@
  * shown as an inline error with a hint to crop tighter.
  */
 import { useState } from "react";
-import { Alert, Pressable, ScrollView, View } from "react-native";
+import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, View } from "react-native";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { Camera, Plus, X } from "lucide-react-native";
@@ -27,6 +27,7 @@ export interface TImageUploader {
 
 export function ImageUploader({ value, onChange, max = MAX_IMAGES_PER_PRODUCT }: TImageUploader) {
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState({ current: 0, total: 0 });
 
   const remaining = max - value.length;
 
@@ -48,15 +49,29 @@ export function ImageUploader({ value, onChange, max = MAX_IMAGES_PER_PRODUCT }:
       allowsMultipleSelection: true,
       selectionLimit: remaining,
       quality: 1,
+      // iOS HEIC photos can be huge (10–15 MB). expo-image-manipulator
+      // accepts HEIC, but bridging the URI is faster if we let the OS
+      // hand us the original instead of forcing a re-encode.
     });
     if (result.canceled) return;
+    const assets = result.assets ?? [];
+    console.log(`[ImageUploader] picked ${assets.length} asset(s), starting compression`);
     setBusy(true);
+    setProgress({ current: 0, total: assets.length });
     const accepted: string[] = [];
-    for (const asset of result.assets ?? []) {
+    for (let i = 0; i < assets.length; i++) {
+      const asset = assets[i];
+      setProgress({ current: i + 1, total: assets.length });
       try {
-        const { dataUri } = await compressToBase64(asset.uri);
+        console.log(`[ImageUploader] compressing ${i + 1}/${assets.length}`, asset.uri);
+        const t0 = Date.now();
+        const { dataUri, byteLength } = await compressToBase64(asset.uri);
+        console.log(
+          `[ImageUploader] compressed ${i + 1}/${assets.length} → ${Math.round(byteLength / 1024)} KB in ${Date.now() - t0}ms`
+        );
         accepted.push(dataUri);
       } catch (err) {
+        console.warn("[ImageUploader] compression failed", err);
         if (err instanceof ImageTooLargeError) {
           Alert.alert(
             t("common.error"),
@@ -69,6 +84,7 @@ export function ImageUploader({ value, onChange, max = MAX_IMAGES_PER_PRODUCT }:
     }
     if (accepted.length) onChange([...value, ...accepted]);
     setBusy(false);
+    setProgress({ current: 0, total: 0 });
   }
 
   function remove(index: number) {
@@ -118,6 +134,22 @@ export function ImageUploader({ value, onChange, max = MAX_IMAGES_PER_PRODUCT }:
         ) : null}
       </ScrollView>
       <Text className="text-xs text-forest-40">{t("seller.form.imagesHint")}</Text>
+
+      <Modal visible={busy} transparent animationType="fade">
+        <View className="flex-1 items-center justify-center bg-forest/60">
+          <View className="rounded-2xl bg-paper px-7 py-6 items-center gap-3" style={{ minWidth: 220 }}>
+            <ActivityIndicator color={colors.harvest} size="large" />
+            <Text weight="medium" className="text-sm text-forest">
+              {progress.total > 0
+                ? `Processing ${progress.current}/${progress.total}…`
+                : "Processing…"}
+            </Text>
+            <Text className="text-xs text-forest-40 text-center">
+              Compressing photo — may take a few seconds.
+            </Text>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }

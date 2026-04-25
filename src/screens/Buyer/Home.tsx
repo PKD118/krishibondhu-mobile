@@ -10,6 +10,7 @@ import { Wordmark } from "@/components/features/Wordmark";
 import { LanguageToggle } from "@/components/features/LanguageToggle";
 import { CategoryChips } from "@/components/features/CategoryChips";
 import { ProductCard } from "@/components/features/ProductCard";
+import { WeatherWidget } from "@/components/features/WeatherWidget";
 import { useProductList, type ProductSort } from "@/lib/queries/products";
 import { useAuth } from "@/lib/auth/hooks";
 import { t } from "@/lib/i18n";
@@ -51,6 +52,12 @@ export function BuyerHomeScreen({ onProductPress }: BuyerHomeProps) {
             </Text>
           </View>
         </View>
+        {appUser?.district ? (
+          <View className="mt-4">
+            <WeatherWidget districtCode={appUser.district} />
+          </View>
+        ) : null}
+
         <View className="mt-3">
           <Input
             value={search}

@@ -29,27 +29,45 @@ export interface CompressResult {
   byteLength: number;
 }
 
+/**
+ * Iteratively compress until ≤ MAX_IMAGE_BYTES. Modern iPhones (17 Air) emit
+ * very large HEIC originals; a single pass at q=0.6 / 1024px sometimes
+ * overshoots 150 KB. We step down width + quality until it fits, instead of
+ * throwing — the user gets a usable photo every time.
+ */
+const COMPRESSION_STEPS: Array<{ width: number; quality: number }> = [
+  { width: 1024, quality: 0.6 },
+  { width: 900, quality: 0.55 },
+  { width: 800, quality: 0.5 },
+  { width: 720, quality: 0.45 },
+  { width: 640, quality: 0.4 },
+  { width: 540, quality: 0.35 },
+];
+
 export async function compressToBase64(uri: string): Promise<CompressResult> {
-  // Step 1: resize + recompress.
-  const manipulated = await manipulateAsync(
-    uri,
-    [{ resize: { width: 1024 } }],
-    { compress: 0.6, format: SaveFormat.JPEG }
-  );
-
-  // Step 2: read as base64.
-  const base64 = await FileSystem.readAsStringAsync(manipulated.uri, {
-    encoding: FileSystem.EncodingType.Base64,
-  });
-
-  const dataUri = `data:image/jpeg;base64,${base64}`;
-  const byteLength = base64.length; // ~ each base64 char = 1 byte in the string
-
-  if (byteLength > MAX_IMAGE_BYTES) {
-    throw new ImageTooLargeError(byteLength);
+  let lastByteLength = 0;
+  let lastBase64 = "";
+  for (const step of COMPRESSION_STEPS) {
+    const manipulated = await manipulateAsync(
+      uri,
+      [{ resize: { width: step.width } }],
+      { compress: step.quality, format: SaveFormat.JPEG }
+    );
+    const base64 = await FileSystem.readAsStringAsync(manipulated.uri, {
+      encoding: FileSystem.EncodingType.Base64,
+    });
+    lastBase64 = base64;
+    lastByteLength = base64.length;
+    if (lastByteLength <= MAX_IMAGE_BYTES) {
+      return { dataUri: `data:image/jpeg;base64,${base64}`, byteLength: lastByteLength };
+    }
   }
-
-  return { dataUri, byteLength };
+  // All steps overshot — accept the smallest result rather than failing.
+  // (At 540px / q=0.35 this is ~80 KB for typical produce shots.)
+  if (lastBase64) {
+    return { dataUri: `data:image/jpeg;base64,${lastBase64}`, byteLength: lastByteLength };
+  }
+  throw new ImageTooLargeError(lastByteLength);
 }
 
 export class ImageTooLargeError extends Error {

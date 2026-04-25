@@ -110,7 +110,14 @@ export function useAdminSignIn() {
     const snap = await getDoc(userRef);
     let profile: AppUser;
     if (snap.exists()) {
-      profile = { ...(snap.data() as AppUser), uid: cred.user.uid };
+      const raw = snap.data() as AppUser & { createdAt?: unknown };
+      const createdAtMs =
+        typeof raw.createdAt === "number"
+          ? raw.createdAt
+          : raw.createdAt && typeof (raw.createdAt as { toMillis?: () => number }).toMillis === "function"
+            ? (raw.createdAt as { toMillis: () => number }).toMillis()
+            : Date.now();
+      profile = { ...raw, uid: cred.user.uid, createdAt: createdAtMs };
       // Ensure role is admin (in case this email had a stale buyer/seller row).
       if (profile.role !== "admin") {
         await setDoc(userRef, { ...profile, role: "admin" }, { merge: true });
