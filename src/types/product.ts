@@ -5,7 +5,8 @@ export type ProductCategory =
   | "fish"
   | "dairy"
   | "spices"
-  | "poultry";
+  | "poultry"
+  | "fertilizer";
 
 export type ProductUnit = "kg" | "litre" | "piece" | "dozen" | "bundle";
 

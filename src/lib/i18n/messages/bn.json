@@ -110,7 +110,9 @@
       "available": "মজুদ আছে",
       "outOfStock": "মজুদ নেই",
       "weather": "স্থানীয় আবহাওয়া",
-      "placeOrder": "অর্ডার করুন"
+      "placeOrder": "অর্ডার করুন",
+      "wikipedia": "উইকিপিডিয়ায় বিস্তারিত পড়ুন",
+      "wikipediaSubtitle": "ইংরেজি উইকিপিডিয়ায় খোলা হবে"
     },
     "order": {
       "title": "অর্ডার দিন",
@@ -247,7 +249,8 @@
     "fish": "মাছ",
     "dairy": "দুগ্ধ",
     "spices": "মসলা",
-    "poultry": "হাঁস-মুরগি"
+    "poultry": "হাঁস-মুরগি",
+    "fertilizer": "সার"
   },
   "units": {
     "kg": "কেজি",
@@ -277,5 +280,50 @@
   },
   "empty": {
     "generic": "এখানে কিছু নেই"
+  },
+  "validation": {
+    "phone": {
+      "required": "ফোন নম্বর দিন",
+      "invalid": "সঠিক বাংলাদেশি মোবাইল নম্বর দিন"
+    },
+    "password": {
+      "tooShort": "পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে",
+      "tooLong": "পাসওয়ার্ড অনেক বড়"
+    },
+    "email": {
+      "invalid": "সঠিক ইমেইল দিন"
+    },
+    "displayName": {
+      "required": "নাম দিন"
+    },
+    "district": {
+      "required": "জেলা নির্বাচন করুন"
+    },
+    "productNameBn": {
+      "required": "পণ্যের নাম (বাংলা) দিন"
+    },
+    "productNameEn": {
+      "required": "পণ্যের নাম (ইংরেজি) দিন"
+    },
+    "description": {
+      "tooLong": "৫০০ অক্ষরের মধ্যে রাখুন"
+    },
+    "pricePerUnit": {
+      "positive": "দাম শূন্যের বেশি হতে হবে"
+    },
+    "quantityAvailable": {
+      "nonnegative": "পরিমাণ ০ বা তার বেশি হতে হবে"
+    },
+    "quantity": {
+      "positive": "পরিমাণ শূন্যের বেশি হতে হবে"
+    },
+    "addressLine1": {
+      "required": "ঠিকানা লিখুন"
+    }
+  },
+  "imageUploader": {
+    "permissionDenied": "ফটো অ্যাকসেসের অনুমতি দেওয়া হয়নি",
+    "tooLarge": "ছবি অনেক বড় ({{kb}} কেবি) — আরও ছোট করে আবার আপলোড করুন",
+    "maxReached": "সর্বাধিক {{max}}টি ছবি যোগ করা যায়"
   }
 }

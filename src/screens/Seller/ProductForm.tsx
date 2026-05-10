@@ -21,7 +21,7 @@ import {
 } from "@/lib/queries/products";
 import { useAuth } from "@/lib/auth/hooks";
 import { CATEGORIES, UNIT_LABELS } from "@/lib/data/categories";
-import { useLocaleStore, t } from "@/lib/i18n";
+import { useLocaleStore, t, tError } from "@/lib/i18n";
 import { colors } from "@/design/tokens";
 import type { ProductCategory, ProductUnit } from "@/types/product";
 
@@ -149,7 +149,7 @@ export function SellerProductFormScreen({ productId, onBack, onSaved }: SellerPr
                 value={value}
                 onChangeText={onChange}
                 onBlur={onBlur}
-                error={errors.nameBn?.message}
+                error={tError(errors.nameBn?.message)}
               />
             )}
           />
@@ -163,7 +163,7 @@ export function SellerProductFormScreen({ productId, onBack, onSaved }: SellerPr
                 onChangeText={onChange}
                 onBlur={onBlur}
                 autoCapitalize="words"
-                error={errors.nameEn?.message}
+                error={tError(errors.nameEn?.message)}
               />
             )}
           />
@@ -178,7 +178,7 @@ export function SellerProductFormScreen({ productId, onBack, onSaved }: SellerPr
                 onBlur={onBlur}
                 multiline
                 style={{ paddingTop: 12, minHeight: 80 }}
-                error={errors.descriptionBn?.message}
+                error={tError(errors.descriptionBn?.message)}
               />
             )}
           />
@@ -193,7 +193,7 @@ export function SellerProductFormScreen({ productId, onBack, onSaved }: SellerPr
                 onBlur={onBlur}
                 multiline
                 style={{ paddingTop: 12, minHeight: 80 }}
-                error={errors.descriptionEn?.message}
+                error={tError(errors.descriptionEn?.message)}
               />
             )}
           />
@@ -231,7 +231,7 @@ export function SellerProductFormScreen({ productId, onBack, onSaved }: SellerPr
                 onChangeText={(s) => onChange(parseNumeric(s))}
                 onBlur={onBlur}
                 keyboardType="numeric"
-                error={errors.pricePerUnit?.message}
+                error={tError(errors.pricePerUnit?.message)}
               />
             )}
           />
@@ -266,7 +266,7 @@ export function SellerProductFormScreen({ productId, onBack, onSaved }: SellerPr
                 onChangeText={(s) => onChange(parseNumeric(s))}
                 onBlur={onBlur}
                 keyboardType="numeric"
-                error={errors.quantityAvailable?.message}
+                error={tError(errors.quantityAvailable?.message)}
               />
             )}
           />

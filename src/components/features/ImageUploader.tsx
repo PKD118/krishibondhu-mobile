@@ -33,15 +33,12 @@ export function ImageUploader({ value, onChange, max = MAX_IMAGES_PER_PRODUCT }:
 
   async function pick() {
     if (remaining <= 0) {
-      Alert.alert(
-        t("common.error"),
-        `${max} ${t("seller.form.images")}`
-      );
+      Alert.alert(t("common.error"), t("imageUploader.maxReached", { max }));
       return;
     }
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) {
-      Alert.alert(t("common.error"), "Permission denied");
+      Alert.alert(t("common.error"), t("imageUploader.permissionDenied"));
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -75,7 +72,7 @@ export function ImageUploader({ value, onChange, max = MAX_IMAGES_PER_PRODUCT }:
         if (err instanceof ImageTooLargeError) {
           Alert.alert(
             t("common.error"),
-            `Image too large after compression (${Math.round(err.byteLength / 1024)} KB). Try a tighter crop.`
+            t("imageUploader.tooLarge", { kb: Math.round(err.byteLength / 1024) })
           );
         } else {
           Alert.alert(t("common.error"), String(err));

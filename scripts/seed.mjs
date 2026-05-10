@@ -83,6 +83,8 @@ const PRODUCTS = [
   { seller: "mostafa", slug: "catla",    name: { bn: "কাতলা মাছ",    en: "Catla Fish"      }, description: { bn: "জ্যান্ত কাতলা।",             en: "Live catla fish."                 }, category: "fish",       pricePerUnit: 320,  unit: "kg",    quantityAvailable: 20  },
   { seller: "mostafa", slug: "coconut",  name: { bn: "ডাব",           en: "Green Coconut"   }, description: { bn: "ঠান্ডা মিষ্টি ডাব।",          en: "Cool sweet green coconut."        }, category: "fruits",     pricePerUnit: 80,   unit: "piece", quantityAvailable: 50  },
   { seller: "mostafa", slug: "chili",    name: { bn: "কাঁচা মরিচ",   en: "Green Chili"     }, description: { bn: "ঝাঁঝালো দেশি মরিচ।",          en: "Pungent local green chili."       }, category: "spices",     pricePerUnit: 180,  unit: "kg",    quantityAvailable: 8   },
+  { seller: "karim",   slug: "urea",     name: { bn: "ইউরিয়া সার",   en: "Urea Fertilizer" }, description: { bn: "৫০ কেজির বস্তা — ধান ও সবজির জন্য।", en: "50 kg sack — for rice and vegetables." }, category: "fertilizer", pricePerUnit: 1450, unit: "bundle", quantityAvailable: 40  },
+  { seller: "rashida", slug: "compost",  name: { bn: "জৈব সার",       en: "Organic Compost" }, description: { bn: "ঘরে তৈরি জৈব সার, রাসায়নিকমুক্ত।",  en: "Home-made organic compost, chemical-free." }, category: "fertilizer", pricePerUnit: 25,   unit: "kg",     quantityAvailable: 200 },
 ];
 
 // Orders are created as "pending" (create rule enforces this) then advanced via

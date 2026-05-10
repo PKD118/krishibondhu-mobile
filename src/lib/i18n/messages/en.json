@@ -110,7 +110,9 @@
       "available": "available",
       "outOfStock": "Out of stock",
       "weather": "Local weather",
-      "placeOrder": "Place order"
+      "placeOrder": "Place order",
+      "wikipedia": "Read more on Wikipedia",
+      "wikipediaSubtitle": "Opens English Wikipedia"
     },
     "order": {
       "title": "Place order",
@@ -247,7 +249,8 @@
     "fish": "Fish",
     "dairy": "Dairy",
     "spices": "Spices",
-    "poultry": "Poultry"
+    "poultry": "Poultry",
+    "fertilizer": "Fertilizer"
   },
   "units": {
     "kg": "kg",
@@ -277,5 +280,50 @@
   },
   "empty": {
     "generic": "Nothing here yet"
+  },
+  "validation": {
+    "phone": {
+      "required": "Enter your phone number",
+      "invalid": "Enter a valid Bangladeshi mobile number"
+    },
+    "password": {
+      "tooShort": "Password must be at least 6 characters",
+      "tooLong": "Password is too long"
+    },
+    "email": {
+      "invalid": "Enter a valid email"
+    },
+    "displayName": {
+      "required": "Enter your name"
+    },
+    "district": {
+      "required": "Select a district"
+    },
+    "productNameBn": {
+      "required": "Enter the product name in Bangla"
+    },
+    "productNameEn": {
+      "required": "Enter the product name in English"
+    },
+    "description": {
+      "tooLong": "Keep under 500 characters"
+    },
+    "pricePerUnit": {
+      "positive": "Price must be greater than zero"
+    },
+    "quantityAvailable": {
+      "nonnegative": "Quantity must be 0 or more"
+    },
+    "quantity": {
+      "positive": "Quantity must be greater than zero"
+    },
+    "addressLine1": {
+      "required": "Enter the delivery address"
+    }
+  },
+  "imageUploader": {
+    "permissionDenied": "Photo access permission denied",
+    "tooLarge": "Image too large after compression ({{kb}} KB) — try a tighter crop",
+    "maxReached": "You can add at most {{max}} images"
   }
 }

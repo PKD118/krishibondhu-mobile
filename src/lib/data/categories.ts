@@ -16,6 +16,7 @@ export const CATEGORIES: CategoryDef[] = [
   { code: "dairy",      bn: "দুগ্ধ",        en: "Dairy",       icon: "Milk" },
   { code: "spices",     bn: "মসলা",        en: "Spices",      icon: "Flame" },
   { code: "poultry",    bn: "হাঁস-মুরগি",   en: "Poultry",     icon: "Bird" },
+  { code: "fertilizer", bn: "সার",         en: "Fertilizer",  icon: "Sprout" },
 ];
 
 export function getCategory(code: ProductCategory): CategoryDef | undefined {

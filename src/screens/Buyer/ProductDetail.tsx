@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ProductGallery } from "@/components/features/ProductGallery";
 import { WeatherWidget } from "@/components/features/WeatherWidget";
+import { WikipediaLink } from "@/components/features/WikipediaLink";
 import { useProduct } from "@/lib/queries/products";
 import { useLocaleStore, t, pickLang } from "@/lib/i18n";
 import { categoryLabel, UNIT_LABELS } from "@/lib/data/categories";
@@ -103,6 +104,12 @@ export function BuyerProductDetailScreen({ productId, onBack, onPlaceOrder }: Bu
               <Text className="mt-1 text-sm text-forest-70" style={{ lineHeight: locale === "bn" ? 26 : 22 }}>
                 {pickLang(product.description, locale)}
               </Text>
+            </View>
+          ) : null}
+
+          {product.category === "fertilizer" ? (
+            <View className="mt-4">
+              <WikipediaLink name={product.name} />
             </View>
           ) : null}
 

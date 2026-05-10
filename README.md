@@ -14,26 +14,47 @@ Demo / closed-beta build. Stack runs end-to-end against a Spark-tier Firebase
 project. **Not production-grade auth** — phone numbers are not OTP-verified.
 See [Caveats](#caveats) before any public launch.
 
+## What's new
+
+- **Fertilizer category** — sellers can now list fertilizers (urea, NPK, DAP,
+  organic compost, etc.) alongside the existing seven categories. Sellers
+  describe the fertilizer type in the product name/description; buyers
+  filter and order it like any other product.
+- **Wikipedia external redirect** — the Buyer product detail screen for a
+  fertilizer product shows a "Read more on Wikipedia" link that opens the
+  device's system browser on `en.wikipedia.org`. Always English Wikipedia
+  (richer encyclopedia coverage than `bn.wikipedia.org`). The app does **not**
+  embed an in-app browser.
+- **Full bilingual sync** — every form validation error and image-uploader
+  alert now respects the EN/BN toggle. Zod messages are translation keys
+  resolved at render time via `tError()`.
+
 ---
 
 ## Quick start
 
 ```bash
 # 1. Install
-npm install
+yarn install            # or: npm install
 
 # 2. Local config
 cp .env.example .env
 # → fill EXPO_PUBLIC_OWM_KEY with your OpenWeatherMap key
+# → Firebase keys are optional; blank values fall back to the demo project
 
 # 3. Run
-npm start              # Expo dev server (QR for Expo Go)
-npm run android        # build + install debug APK on connected Android
-npm run ios            # build + open iOS simulator (Xcode required)
+yarn start              # Expo dev server (QR for Expo Go)
+yarn ios                # build + open iOS simulator (Xcode required)
+
+# 4. Android (one-time prebuild then run)
+npx expo prebuild --platform android   # generates the gitignored /android folder
+yarn android                            # build + install debug APK on connected device
 ```
 
 The first run pulls native modules and may take a few minutes. Expo Go works
-for fast iteration as long as no native-only modules get added later.
+for fast iteration as long as no native-only modules get added later. The
+`/android` folder is gitignored — `expo prebuild` regenerates it from
+[app.config.ts](app.config.ts) every time.
 
 ## Demo data
 
@@ -47,7 +68,8 @@ npm run seed
 This is **idempotent** — re-runs upsert by deterministic IDs rather than
 duplicating. It creates:
 
-- **3 sellers** in Bogura, Rajshahi, Khulna (5 products each → 15 total).
+- **3 sellers** in Bogura, Rajshahi, Khulna (~5 products each → 17 total,
+  including 2 fertilizer products).
 - **1 buyer** in Dhaka with **5 orders** spanning every status (pending,
   confirmed, shipped, delivered, cancelled).
 
@@ -116,6 +138,30 @@ Firestore so the security rules can authorize subsequent admin actions.
 See [Demo data](#demo-data) above. The seed script uses the client SDK and
 **obeys security rules** — if rules forbid something, the seed catches it
 instead of silently bypassing.
+
+### 4. (optional) Use your own Firebase project
+
+The repo ships pointed at a demo project so a fresh clone runs without any
+account setup. To target your own Firebase project:
+
+1. Create a Firebase project (Spark plan is enough), enable
+   **Authentication → Email/Password** and **Firestore**.
+2. Copy the Web SDK config values into `.env`:
+   ```
+   EXPO_PUBLIC_FIREBASE_API_KEY=…
+   EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=…
+   EXPO_PUBLIC_FIREBASE_PROJECT_ID=…
+   EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=…
+   EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=…
+   EXPO_PUBLIC_FIREBASE_APP_ID=…
+   ```
+3. Replace [google-services.json](google-services.json) (Android) and
+   [GoogleService-Info.plist](GoogleService-Info.plist) (iOS) with the files
+   from your Firebase project.
+4. `firebase use <your-project-id>` then deploy rules + indexes (step 1).
+5. Add your admin email to the allowlist in
+   [src/lib/auth/admins.ts](src/lib/auth/admins.ts) and provision the Auth
+   account (step 2).
 
 ---
 
@@ -210,14 +256,20 @@ Run after seed completes, on a real Android device + iOS simulator:
    new order in Pending tab → mark **Confirmed** → mark **Shipped**.
 4. Buyer reloads OrderHistory → status now Shipped.
 5. **Admin login** with whitelisted email → KPI cards reflect new user/order.
-6. Toggle Bangla ↔ English mid-session — every screen reflows, locale
-   persists across app kill.
+6. Toggle Bangla ↔ English mid-session — every screen reflows, **including
+   form validation errors and image-uploader alerts**, and the locale
+   persists across an app kill.
 7. Kill + reopen app → still signed in.
 8. Try second signup with same `+880 17190 00099` → rejected with
    _"এই নম্বর আগে থেকেই ব্যবহার করা হয়েছে"_.
 9. Try admin login with non-whitelisted email → rejected.
 10. Network off → graceful loading + error states; cached Firestore reads
     still render.
+11. **Fertilizer flow:** seller logs in → Products → "+" → category dropdown
+    shows Fertilizer (সার) → submit a fertilizer product. Buyer browses Home
+    → fertilizer chip filters the list → tap product → "Read more on
+    Wikipedia" row appears → tap it → device leaves the app and opens
+    `en.wikipedia.org/wiki/Special:Search?search=…` in the system browser.
 
 ---
 

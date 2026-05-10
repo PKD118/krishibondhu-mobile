@@ -58,6 +58,19 @@ export function t(key: string, options?: Record<string, unknown>): string {
   return i18n.t(key, options);
 }
 
+/**
+ * Translate a Zod/RHF error message that's a translation key.
+ *
+ * Zod schemas in [@/lib/utils/validators] emit dot-path keys (e.g.
+ * `"validation.phone.required"`) instead of literal strings, so the same
+ * schema yields the right language. Forms call `tError(field?.message)` when
+ * rendering errors. Falls back to the key itself if missing (`enableFallback`).
+ */
+export function tError(message: string | undefined): string | undefined {
+  if (!message) return undefined;
+  return i18n.t(message);
+}
+
 /** Pull a Bilingual {bn, en} object's correct field for the active locale. */
 export function pickLang(obj: { bn?: string; en?: string } | undefined, locale?: AppLocale): string {
   if (!obj) return "";

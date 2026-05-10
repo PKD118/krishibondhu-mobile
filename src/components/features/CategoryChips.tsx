@@ -7,6 +7,7 @@ import {
   Milk,
   Flame,
   Bird,
+  Sprout,
   Grid3X3,
   type LucideIcon,
 } from "lucide-react-native";
@@ -24,6 +25,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Milk,
   Flame,
   Bird,
+  Sprout,
 };
 
 export interface TCategoryChips {

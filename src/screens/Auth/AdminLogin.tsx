@@ -12,7 +12,7 @@ import { LanguageToggle } from "@/components/features/LanguageToggle";
 import { colors } from "@/design/tokens";
 import { useAdminSignIn, authErrorKey } from "@/lib/auth/hooks";
 import { adminLoginSchema } from "@/lib/utils/validators";
-import { t } from "@/lib/i18n";
+import { t, tError } from "@/lib/i18n";
 
 interface AdminLoginScreenProps {
   onSuccess: () => void;
@@ -84,7 +84,7 @@ export function AdminLoginScreen({ onSuccess, onBack }: AdminLoginScreenProps) {
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoComplete="email"
-                error={errors.identifier?.message}
+                error={tError(errors.identifier?.message)}
               />
             )}
           />
@@ -99,7 +99,7 @@ export function AdminLoginScreen({ onSuccess, onBack }: AdminLoginScreenProps) {
                 placeholder={t("auth.passwordPlaceholder")}
                 secureTextEntry
                 autoCapitalize="none"
-                error={errors.password?.message}
+                error={tError(errors.password?.message)}
               />
             )}
           />

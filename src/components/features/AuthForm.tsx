@@ -25,7 +25,7 @@ import {
   signupByEmailSchema,
   signupByPhoneSchema,
 } from "@/lib/utils/validators";
-import { t } from "@/lib/i18n";
+import { t, tError } from "@/lib/i18n";
 
 interface BaseProps {
   role: "buyer" | "seller";
@@ -109,7 +109,7 @@ export function AuthForm({ role, mode, onSuccess }: BaseProps) {
               onChangeText={onChange}
               onBlur={onBlur}
               placeholder={t("auth.phonePlaceholder")}
-              error={errors.identifier?.message}
+              error={tError(errors.identifier?.message)}
             />
           ) : (
             <Input
@@ -120,7 +120,7 @@ export function AuthForm({ role, mode, onSuccess }: BaseProps) {
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"
-              error={errors.identifier?.message}
+              error={tError(errors.identifier?.message)}
             />
           )
         }
@@ -137,7 +137,7 @@ export function AuthForm({ role, mode, onSuccess }: BaseProps) {
             placeholder={t("auth.passwordPlaceholder")}
             secureTextEntry
             autoCapitalize="none"
-            error={errors.password?.message}
+            error={tError(errors.password?.message)}
           />
         )}
       />
@@ -153,7 +153,7 @@ export function AuthForm({ role, mode, onSuccess }: BaseProps) {
                 onChangeText={onChange}
                 onBlur={onBlur}
                 placeholder={t("auth.namePlaceholder")}
-                error={errors.displayName?.message}
+                error={tError(errors.displayName?.message)}
               />
             )}
           />
@@ -164,7 +164,7 @@ export function AuthForm({ role, mode, onSuccess }: BaseProps) {
               <DistrictPicker
                 value={value ?? ""}
                 onChange={onChange}
-                error={errors.district?.message}
+                error={tError(errors.district?.message)}
                 placeholder={t("auth.districtPlaceholder")}
               />
             )}

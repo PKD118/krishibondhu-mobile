@@ -14,7 +14,7 @@ import { DistrictPicker } from "@/components/features/DistrictPicker";
 import { useProduct } from "@/lib/queries/products";
 import { usePlaceOrder } from "@/lib/queries/orders";
 import { useAuth } from "@/lib/auth/hooks";
-import { useLocaleStore, t, pickLang } from "@/lib/i18n";
+import { useLocaleStore, t, tError, pickLang } from "@/lib/i18n";
 import { placeOrderSchema, type PlaceOrderValues } from "@/lib/utils/validators";
 import { colors } from "@/design/tokens";
 import { formatNumber, formatPrice } from "@/lib/utils/format";
@@ -142,7 +142,7 @@ export function BuyerPlaceOrderScreen({ productId, onBack, onPlaced }: BuyerPlac
               )}
             />
             {errors.quantity ? (
-              <Text className="mt-1 text-xs text-destructive">{errors.quantity.message as string}</Text>
+              <Text className="mt-1 text-xs text-destructive">{tError(errors.quantity.message as string)}</Text>
             ) : null}
           </View>
         </Card>
@@ -160,7 +160,7 @@ export function BuyerPlaceOrderScreen({ productId, onBack, onPlaced }: BuyerPlac
                 onChangeText={onChange}
                 onBlur={onBlur}
                 placeholder={t("buyer.order.addressLine")}
-                error={errors.addressLine1?.message}
+                error={tError(errors.addressLine1?.message)}
               />
             )}
           />
@@ -171,7 +171,7 @@ export function BuyerPlaceOrderScreen({ productId, onBack, onPlaced }: BuyerPlac
               <DistrictPicker
                 value={value}
                 onChange={onChange}
-                error={errors.district?.message}
+                error={tError(errors.district?.message)}
               />
             )}
           />
@@ -184,7 +184,7 @@ export function BuyerPlaceOrderScreen({ productId, onBack, onPlaced }: BuyerPlac
                 onChangeText={onChange}
                 onBlur={onBlur}
                 placeholder={t("auth.phonePlaceholder")}
-                error={errors.phone?.message}
+                error={tError(errors.phone?.message)}
               />
             )}
           />
