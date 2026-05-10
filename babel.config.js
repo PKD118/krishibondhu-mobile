@@ -5,6 +5,8 @@ module.exports = function (api) {
       ["babel-preset-expo", { jsxImportSource: "nativewind" }],
       "nativewind/babel",
     ],
-    plugins: ["react-native-reanimated/plugin"],
+    // Reanimated 4 moved the babel plugin to react-native-worklets.
+    // Must remain LAST in the plugins array.
+    plugins: ["react-native-worklets/plugin"],
   };
 };
