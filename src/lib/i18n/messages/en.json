@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Krishibondhu",
+    "name": "KRISHIBANDHU",
     "tagline": "Direct from the farmer's hands"
   },
   "common": {
@@ -107,8 +107,10 @@
     },
     "product": {
       "by": "by",
+      "description": "Description",
       "available": "available",
       "outOfStock": "Out of stock",
+      "outOfStockShort": "Out",
       "weather": "Local weather",
       "placeOrder": "Place order",
       "wikipedia": "Read more on Wikipedia",
@@ -215,6 +217,7 @@
       "search": "Search by name, phone, or email",
       "empty": "No users",
       "searchEmpty": "No matching users",
+      "noName": "No name",
       "roleBuyer": "Buyer",
       "roleSeller": "Seller",
       "roleAdmin": "Admin"
@@ -240,6 +243,9 @@
       "shipped": "Shipped",
       "delivered": "Delivered",
       "cancelled": "Cancelled"
+    },
+    "party": {
+      "buyer": "Buyer"
     }
   },
   "categories": {

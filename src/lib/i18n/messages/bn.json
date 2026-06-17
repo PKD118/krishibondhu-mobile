@@ -107,8 +107,10 @@
     },
     "product": {
       "by": "বিক্রেতা",
+      "description": "বিবরণ",
       "available": "মজুদ আছে",
       "outOfStock": "মজুদ নেই",
+      "outOfStockShort": "শেষ",
       "weather": "স্থানীয় আবহাওয়া",
       "placeOrder": "অর্ডার করুন",
       "wikipedia": "উইকিপিডিয়ায় বিস্তারিত পড়ুন",
@@ -215,6 +217,7 @@
       "search": "নাম, ফোন বা ইমেইল দিয়ে খুঁজুন",
       "empty": "কোনো ব্যবহারকারী নেই",
       "searchEmpty": "মিলে যাওয়া ব্যবহারকারী নেই",
+      "noName": "নাম নেই",
       "roleBuyer": "ক্রেতা",
       "roleSeller": "বিক্রেতা",
       "roleAdmin": "অ্যাডমিন"
@@ -240,6 +243,9 @@
       "shipped": "পথে",
       "delivered": "পৌঁছে গেছে",
       "cancelled": "বাতিল"
+    },
+    "party": {
+      "buyer": "ক্রেতা"
     }
   },
   "categories": {

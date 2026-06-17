@@ -12,7 +12,6 @@ import { useLocaleStore, t } from "@/lib/i18n";
 
 export function SplashScreen({ onDone }: { onDone: () => void }) {
   const { hydrate } = useLocaleStore();
-  const locale = useLocaleStore((s) => s.locale);
 
   useEffect(() => {
     hydrate();
@@ -40,7 +39,7 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
             className="text-harvest"
             style={{ fontSize: 44, lineHeight: 50 }}
           >
-            {locale === "bn" ? "কৃষিবন্ধু" : "Krishibondhu"}
+            {t("app.name")}
           </Display>
         </MotiView>
         <MotiView

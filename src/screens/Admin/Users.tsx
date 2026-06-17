@@ -129,7 +129,7 @@ function Row({
         </View>
         <View className="flex-1 gap-1">
           <Text weight="semibold" className="text-base text-forest" numberOfLines={1}>
-            {user.displayName || (locale === "bn" ? "নাম নেই" : "No name")}
+            {user.displayName || t("admin.users.noName")}
           </Text>
           <View className="flex-row items-center gap-2">
             <Badge label={roleLabel} tone={roleTone} />

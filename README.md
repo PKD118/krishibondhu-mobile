@@ -1,4 +1,4 @@
-# কৃষিবন্ধু · Krishibondhu
+# কৃষিবন্ধু · KRISHIBANDHU
 
 Bilingual (Bangla-first) marketplace connecting Bangladeshi farmers to buyers.
 Buyers browse listings and place cash-on-delivery orders; sellers list products
@@ -55,6 +55,91 @@ The first run pulls native modules and may take a few minutes. Expo Go works
 for fast iteration as long as no native-only modules get added later. The
 `/android` folder is gitignored — `expo prebuild` regenerates it from
 [app.config.ts](app.config.ts) every time.
+
+---
+
+## Build a production APK (standalone — no Metro needed)
+
+This produces a **signed release `.apk`** that runs entirely on its own. The
+JavaScript bundle is embedded in the binary, so whoever installs it does **not**
+need this repo, a dev machine, the Metro bundler, or any network link to you —
+they just install the APK and open it. (`expo-dev-client` and `expo-updates` are
+not installed, so a release build never reaches out to a dev server or an OTA
+channel.)
+
+We build with **EAS Build** (Expo's cloud builder). EAS runs `prebuild` and the
+native Android build in the cloud and **auto-manages the signing keystore**, so
+no local Android Studio / JDK / keystore setup is required.
+
+### One-time setup
+
+```bash
+npm install -g eas-cli        # the build CLI
+eas login                     # log in with a free Expo account (expo.dev)
+eas init                      # links this project to Expo (writes extra.eas.projectId
+                              # into app.config.ts) — accept the suggested name/slug
+```
+
+> The OpenWeatherMap key is already wired into [eas.json](eas.json) as
+> `EXPO_PUBLIC_OWM_KEY` so the cloud build has it (the gitignored `.env` is **not**
+> uploaded to EAS). It is a public `EXPO_PUBLIC_*` client key — it ships inside the
+> app bundle either way — so committing it here is safe. To rotate it, edit
+> `eas.json`, or move it to `eas env:create` if you prefer it out of the repo.
+
+### Build the APK
+
+```bash
+eas build --platform android --profile preview
+```
+
+- The `preview` profile ([eas.json](eas.json)) is configured with
+  `android.buildType = "apk"` and internal distribution, so EAS returns a
+  **direct APK download URL** when the build finishes (a few minutes). Download it
+  from that URL or from your build list at <https://expo.dev>.
+- The **first** Android build asks to generate a new keystore — answer **yes**;
+  EAS stores it for you. Every later build reuses the same key automatically.
+- Use `--profile production` for an equally standalone APK intended as a final
+  release artifact (same `apk` output; switch to `app-bundle` only if you later
+  publish to the Play Store).
+
+### Install the APK on a device
+
+```bash
+# Either: push it over USB with Android Debug Bridge
+adb install ~/Downloads/krishibandhu.apk
+
+# Or: just send the .apk file to the phone (email / drive / cable) and tap it.
+# The device must allow "Install unknown apps" for the installing source.
+```
+
+Confirm it is truly standalone: **stop Metro / close this repo**, then launch the
+installed app — it boots, logs in, browses products, and the EN/BN toggle works
+with no dev server running.
+
+### Future builds / version bumps
+
+For each new build, bump the version in [app.config.ts](app.config.ts):
+
+- `version` — the user-visible version name (e.g. `1.0.1`).
+- `android.versionCode` — integer, **must increase** every build (`1` → `2` → …).
+
+Then rerun `eas build --platform android --profile preview`.
+
+### Offline / local alternative (optional)
+
+To build on your own machine instead of the cloud (fully offline), you need
+**JDK 17** and the Android SDK (the SDK is already installed at
+`~/Library/Android/sdk`; install JDK 17 with e.g. `brew install --cask zulu@17`):
+
+```bash
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+npx expo prebuild --platform android      # generate native android/ project
+eas build --platform android --profile preview --local   # runs the build locally, APK output
+```
+
+Manage signing credentials with `eas credentials`. (Pure `./gradlew assembleRelease`
+also works after `prebuild`, but you must wire up a release keystore yourself — EAS
+does that for you, which is why it is the recommended path.)
 
 ## Demo data
 

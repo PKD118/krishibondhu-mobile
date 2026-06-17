@@ -34,7 +34,7 @@ export function OrderDetailScreen({ orderId, onBack, perspective }: OrderDetailP
   }
 
   const counterpartyLabel =
-    perspective === "buyer" ? t("buyer.product.by") : (locale === "bn" ? "ক্রেতা" : "Buyer");
+    perspective === "buyer" ? t("buyer.product.by") : t("order.party.buyer");
   const counterparty =
     perspective === "buyer" ? order.sellerName : order.buyerName;
   const unitLbl = UNIT_LABELS[order.unit]?.[locale] ?? order.unit;

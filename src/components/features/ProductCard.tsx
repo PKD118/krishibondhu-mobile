@@ -6,7 +6,7 @@ import { Text } from "@/components/ui/Text";
 import { Badge } from "@/components/ui/Badge";
 import { colors } from "@/design/tokens";
 import type { Product } from "@/types/product";
-import { pickLang, useLocaleStore } from "@/lib/i18n";
+import { pickLang, useLocaleStore, t } from "@/lib/i18n";
 import { formatPrice } from "@/lib/utils/format";
 import { districtLabel } from "@/lib/data/districts";
 import { UNIT_LABELS } from "@/lib/data/categories";
@@ -57,7 +57,7 @@ export function ProductCard({
               <Text className="text-xs text-forest-70">/ {unitLbl}</Text>
             </View>
             {product.quantityAvailable === 0 ? (
-              <Badge label={locale === "bn" ? "শেষ" : "Out"} tone="destructive" />
+              <Badge label={t("buyer.product.outOfStockShort")} tone="destructive" />
             ) : null}
           </View>
         </View>

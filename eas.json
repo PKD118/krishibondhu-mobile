@@ -1,0 +1,28 @@
+{
+  "cli": {
+    "version": ">= 20.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_OWM_KEY": "5061f98bc2ed47522c0278e1973287e4"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_OWM_KEY": "5061f98bc2ed47522c0278e1973287e4"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

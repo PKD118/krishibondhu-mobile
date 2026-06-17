@@ -15,7 +15,9 @@ export function Wordmark({
   size?: "hero" | "md" | "sm";
   showTagline?: boolean;
 }) {
-  const locale = useLocaleStore((s) => s.locale);
+  // Subscribe to the locale so t() re-resolves on EN/BN toggle, even on the
+  // many screens whose parent doesn't itself subscribe to the store.
+  useLocaleStore((s) => s.locale);
   const sproutSize = size === "hero" ? 44 : size === "md" ? 24 : 18;
   const fontSize = size === "hero" ? 44 : size === "md" ? 22 : 18;
   return (
@@ -26,7 +28,7 @@ export function Wordmark({
           className="text-harvest"
           style={{ fontSize, lineHeight: fontSize * 1.1 }}
         >
-          {locale === "bn" ? "কৃষিবন্ধু" : "Krishibondhu"}
+          {t("app.name")}
         </Display>
       </View>
       {showTagline ? (

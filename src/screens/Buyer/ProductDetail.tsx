@@ -99,7 +99,7 @@ export function BuyerProductDetailScreen({ productId, onBack, onPlaceOrder }: Bu
           {product.description.bn || product.description.en ? (
             <View className="mt-4">
               <Text weight="semibold" className="text-base text-forest">
-                {locale === "bn" ? "বিবরণ" : "Description"}
+                {t("buyer.product.description")}
               </Text>
               <Text className="mt-1 text-sm text-forest-70" style={{ lineHeight: locale === "bn" ? 26 : 22 }}>
                 {pickLang(product.description, locale)}

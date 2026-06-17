@@ -1,7 +1,7 @@
 import type { ExpoConfig } from "expo/config";
 
 const config: ExpoConfig = {
-  name: "Krishibondhu",
+  name: "KRISHIBANDHU",
   slug: "krishibondhu",
   scheme: "krishibondhu",
   version: "1.0.0",
@@ -33,6 +33,7 @@ const config: ExpoConfig = {
     edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: false,
     package: "com.krishibondhu.app",
+    versionCode: 1,
     googleServicesFile: "./google-services.json",
   },
   web: {
@@ -51,8 +52,12 @@ const config: ExpoConfig = {
       },
     ],
   ],
+  owner: "biduyt118",
   extra: {
     owmKey: process.env.EXPO_PUBLIC_OWM_KEY,
+    eas: {
+      projectId: "d5921427-e67a-4aec-aa52-68dabc8d34cd",
+    },
   },
 };
 

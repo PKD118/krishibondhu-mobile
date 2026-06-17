@@ -111,7 +111,7 @@ export function AdminUserDetailScreen({ uid, onBack }: AdminUserDetailProps) {
             </Text>
           </View>
           <Display className="text-forest" style={{ fontSize: 22 }}>
-            {user.displayName || (locale === "bn" ? "নাম নেই" : "No name")}
+            {user.displayName || t("admin.users.noName")}
           </Display>
           <View className="flex-row items-center gap-1.5">
             <RoleIcon size={14} color={colors.forest} />

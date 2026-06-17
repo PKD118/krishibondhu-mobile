@@ -105,7 +105,7 @@ export function SellerOrderDetailScreen({ orderId, onBack }: SellerOrderDetailPr
 
         <Card className="gap-2">
           <Text weight="semibold" className="text-sm text-forest-70 uppercase tracking-wide">
-            {locale === "bn" ? "ক্রেতা" : "Buyer"}
+            {t("order.party.buyer")}
           </Text>
           <View className="flex-row items-center gap-2">
             <View className="h-9 w-9 items-center justify-center rounded-full bg-harvest/10">
